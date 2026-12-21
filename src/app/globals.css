@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --font-lectura: 'Literata Variable', Georgia, serif;
+  --color-mesa: #d3dee3;
+  --color-mesa-honda: #bfced5;
+  --color-hoja: #fff;
+  --color-tinta: #16262c;
+  --color-gris: #4a5d65;
+  --color-petroleo: #0b5567;
+  --color-petroleo-hondo: #073e4c;
+  --color-marcador: #ffbe7d;
+  --color-marcador-suave: #ffe6cb;
+  --color-linea: #d5dfe3;
+  --color-rojo: #a52a1c;
+}
+@layer base {
+  html { background: var(--color-mesa); color: var(--color-tinta); scroll-behavior: smooth; }
+  button, summary, a, label:has(input[type=checkbox]) { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-petroleo); outline-offset: 2px; }
+  dialog::backdrop { background: rgb(22 38 44 / .45); }
+}
+@layer components {
+  .boton { @apply inline-flex min-h-10 items-center justify-center rounded-lg bg-petroleo px-4 font-semibold text-white hover:bg-petroleo-hondo disabled:opacity-50; }
+  .boton-claro { @apply inline-flex min-h-10 items-center justify-center rounded-lg px-3 font-semibold text-petroleo hover:bg-mesa-honda/60 disabled:opacity-50; }
+  .campo { @apply min-h-10 w-full rounded-lg border border-[#7b8e96] bg-white px-3 py-2 placeholder:text-gris; }
+  .hoja { @apply rounded-sm bg-hoja p-5 shadow-[0_1px_0_#a9bcc4]; }
+  /* El trazo del marcador: desigual en los bordes, como a mano. */
+  .marcado { background: linear-gradient(100deg, transparent .2em, var(--trazo, var(--color-marcador-suave)) .5em, var(--trazo, var(--color-marcador-suave)) calc(100% - .4em), transparent calc(100% - .1em)); box-decoration-break: clone; -webkit-box-decoration-break: clone; color: inherit; margin-inline: -.25em; padding: .08em .25em; scroll-margin: 30vh; }
+  .marcado-fuerte { --trazo: var(--color-marcador); }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
